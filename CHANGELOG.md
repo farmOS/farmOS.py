@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Do not remove the `id` from the payload passed to `send()`. Sending the same payload again, for example after a connection error, was a request to create a new record instead of an update.
+- Correct the debug message that is logged when updating a record.
+
 ## 2.0.0 -- 2026-07-08
 
 ### Added
