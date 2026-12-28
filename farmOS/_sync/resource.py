@@ -59,21 +59,17 @@ class ResourceBase:
                 more = False
 
     def send(self, entity_type, bundle=None, payload=None):
-        # Default to empty payload dict.
-        if payload is None:
-            payload = {}
+        # Copy the payload so that the caller's dict is not changed.
+        data = {**(payload or {})}
 
         # Set the resource type.
-        payload["type"] = self._get_resource_type(entity_type, bundle)
-        json_payload = {
-            "data": {**payload},
-        }
+        data["type"] = self._get_resource_type(entity_type, bundle)
+        json_payload = {"data": data}
 
         # If an ID is included, update the record
-        id = payload.pop("id", None)
+        id = data.get("id")
         if id:
-            json_payload["data"]["id"] = id
-            logger.debug("Updating record id: of entity type: %s", id, entity_type)
+            logger.debug("Updating record id: %s of entity type: %s", id, entity_type)
             path = self._get_resource_path(
                 entity_type=entity_type, bundle=bundle, record_id=id
             )
