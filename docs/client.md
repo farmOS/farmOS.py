@@ -38,6 +38,26 @@ provided, it assumed the entity has no bundles:
 response = farm_client.resource.get('user')
 ```
 
+### Discovering available resource types
+
+The log types, asset types and other resources available depend on which
+modules are enabled on the farmOS server. The server's `/api` endpoint lists
+every available resource type, and `farm_client.info()` returns it:
+
+```python
+info = farm_client.info()
+
+# Resource types are formatted as {entity_type}--{bundle}.
+resource_types = [name for name in info["links"] if "--" in name]
+
+# Only the log types, e.g. ["activity", "harvest", "observation", ...].
+log_types = [
+    name.split("--")[1] for name in info["links"] if name.startswith("log--")
+]
+```
+
+Each name can be passed to the methods above as `entity_type` and `bundle`.
+
 For convenience, Logs, Assets and Terms have these same methods available
 within their own namespace and only require the `bundle` parameter. To
 interact with Logs:
