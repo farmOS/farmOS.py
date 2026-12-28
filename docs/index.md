@@ -26,11 +26,18 @@ To install using `conda` see [conda-forge/farmos-feedstock](https://github.com/c
 
 ### 2. Create a FarmClient instance
 
+Replace `USERNAME` and `PASSWORD` with your farmOS credentials. The example
+prompts for them at runtime using Python's built-in `input()` and `getpass()`
+functions, so the password is not stored in your script.
+
 ```python
+from getpass import getpass
 from httpx_auth import OAuth2ResourceOwnerPasswordCredentials
 from farmOS import FarmClient
 
 FARMOS_HOSTNAME="https://myfarm.farmos.net"
+USERNAME = input("farmOS username: ")
+PASSWORD = getpass("farmOS password: ")
 
 auth = OAuth2ResourceOwnerPasswordCredentials(
     token_url=f"{FARMOS_HOSTNAME}/oauth/token",

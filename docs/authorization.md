@@ -34,13 +34,19 @@ information on OAuth2 authorization flows supported by the farmOS server see the
 ## Usage in farmOS.py
 
 Instantiate an OAuth2 flow from the HTTPX-Auth library. Pass this to the
-`FarmClient` using the `auth` parameter:
+`FarmClient` using the `auth` parameter. Replace `USERNAME` and `PASSWORD`
+with your farmOS credentials. The example prompts for them at runtime using Python's built-in
+`input()` and `getpass()` functions, so the password is not stored in your
+script:
 
 ```python
+from getpass import getpass
 from httpx_auth import OAuth2ResourceOwnerPasswordCredentials
 from farmOS import FarmClient
 
 FARMOS_HOSTNAME="https://myfarm.farmos.net"
+USERNAME = input("farmOS username: ")
+PASSWORD = getpass("farmOS password: ")
 
 auth = OAuth2ResourceOwnerPasswordCredentials(
     token_url=f"{FARMOS_HOSTNAME}/oauth/token",
