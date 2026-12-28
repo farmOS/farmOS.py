@@ -38,6 +38,41 @@ provided, it assumed the entity has no bundles:
 response = farm_client.resource.get('user')
 ```
 
+### Discovering available resource types
+
+The root `/api` endpoint of a farmOS server includes a `links` object that
+describes the available resource types and their endpoints, which follow the
+pattern `/api/{entity_type}/{bundle}`. `farm_client.info()` returns this
+response, so it can be used to find out which log types, asset types or other
+resources a server provides:
+
+```python
+from urllib.parse import urlparse
+
+info = farm_client.info()
+
+log_types = []
+for link in info["links"].values():
+    href = link["href"] if isinstance(link, dict) else link
+    parts = urlparse(href).path.strip("/").split("/")
+    # Resource endpoints end with api/{entity_type}/{bundle}.
+    if len(parts) >= 3 and parts[-3] == "api" and parts[-2] == "log":
+        log_types.append(parts[-1])
+
+# For example: ["activity", "harvest", "observation", "seeding", ...]
+print(log_types)
+```
+
+The `bundle` values found this way (like `seeding`) are what the client methods
+above expect, for example `farm_client.log.get("seeding")`. To list other
+resources, change `"log"` to another entity type like `"asset"` or
+`"taxonomy_term"`.
+
+The available types depend on which farmOS modules are installed on the server.
+Whether you can read or create a particular type also depends on the
+permissions of the user you authenticated as, so a type being listed does not
+guarantee access to it.
+
 For convenience, Logs, Assets and Terms have these same methods available
 within their own namespace and only require the `bundle` parameter. To
 interact with Logs:
